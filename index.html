@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudFog 封神榜</title>
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#ffffff;
+    --text:#16222e;
+    --muted:#5b7083;
+    --border:#c9d9e8;
+    --head-bg:#1a5fb4;
+    --head-text:#ffffff;
+    --th-bg:#1a5fb4;
+    --th-text:#ffffff;
+    --row-alt:#f4f9fe;
+    --row-hover:#e6f1fb;
+    --accent:#1a5fb4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --bg:#0e151d;
+      --text:#dbe6f2;
+      --muted:#8ba3b8;
+      --border:#24384c;
+      --head-bg:#14477f;
+      --head-text:#eaf3ff;
+      --th-bg:#14477f;
+      --th-text:#eaf3ff;
+      --row-alt:#131e29;
+      --row-hover:#1a2a3a;
+      --accent:#6fb0f0;
+    }
+  }
+  html[data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#0e151d;
+    --text:#dbe6f2;
+    --muted:#8ba3b8;
+    --border:#24384c;
+    --head-bg:#14477f;
+    --head-text:#eaf3ff;
+    --th-bg:#14477f;
+    --th-text:#eaf3ff;
+    --row-alt:#131e29;
+    --row-hover:#1a2a3a;
+    --accent:#6fb0f0;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:var(--accent); }
+  .head{
+    background:var(--head-bg);
+    color:var(--head-text);
+    border-bottom:1px solid var(--border);
+  }
+  .head-inner{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 20px;
+    height:56px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .head-title{
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:.5px;
+    white-space:nowrap;
+  }
+  .head-nav{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .head-nav a{
+    color:var(--head-text);
+    text-decoration:none;
+    font-size:14px;
+    padding:5px 14px;
+    border:1px solid rgba(255,255,255,.55);
+    transition:background-color .15s;
+  }
+  .head-nav a:hover{ background:rgba(255,255,255,.16); }
+  .theme-btn{
+    font:inherit;
+    font-size:13px;
+    color:var(--head-text);
+    background:transparent;
+    border:1px solid rgba(255,255,255,.55);
+    padding:5px 12px;
+    cursor:pointer;
+    transition:background-color .15s;
+  }
+  .theme-btn:hover{ background:rgba(255,255,255,.16); }
+  main{
+    max-width:1100px;
+    margin:0 auto;
+    padding:24px 20px 56px;
+  }
+  .meta{
+    margin:0 0 12px;
+    color:var(--muted);
+    font-size:13px;
+  }
+  .meta strong{ color:var(--text); font-weight:600; }
+  .table-wrap{
+    border:1px solid var(--border);
+    overflow-x:auto;
+  }
+  table{
+    width:100%;
+    min-width:760px;
+    border-collapse:collapse;
+  }
+  thead th{
+    background:var(--th-bg);
+    color:var(--th-text);
+    font-size:13px;
+    font-weight:600;
+    text-align:left;
+    padding:11px 14px;
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:8px 14px;
+    border-bottom:1px solid var(--border);
+    vertical-align:middle;
+  }
+  tbody tr:last-child td{ border-bottom:none; }
+  tbody tr:nth-child(even){ background:var(--row-alt); }
+  tbody tr:hover{ background:var(--row-hover); }
+  .col-idx{ width:56px; color:var(--muted); }
+  .col-avatar{ width:56px; }
+  .col-avatar img{
+    display:block;
+    width:32px;
+    height:32px;
+    image-rendering:pixelated;
+    background:var(--border);
+  }
+  .col-name{ font-weight:600; white-space:nowrap; }
+  .col-time{ white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .col-perm{ color:var(--accent); font-weight:600; }
+  .col-reason{ min-width:180px; }
+  @media (max-width:600px){
+    .head-title{ font-size:16px; }
+    main{ padding:18px 12px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="head-inner">
+    <div class="head-title">CloudFog 封神榜</div>
+    <nav class="head-nav">
+      <a href="https://mcf.pinkoc.top">首页</a>
+      <button class="theme-btn" id="themeToggle" type="button">深色</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="meta">
+    共 <strong id="countPlayers">0</strong> 条玩家封禁记录 · IP 封禁 <strong id="countIps">0</strong> 条
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-idx">#</th>
+          <th class="col-avatar">头像</th>
+          <th>名称</th>
+          <th>封禁时间</th>
+          <th>解封时间</th>
+          <th>封禁理由</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+const BANS = [
+  { name:"03i",           created:"2026-11-27 19:55:59", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"xing_hai_L",    created:"2026-11-27 19:56:16", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"皮卡基建科",     created:"2024-07-27 21:37:50", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"server",        created:"2024-07-10 00:40:46", expires:"forever", reason:"Aboleth占用此ID" },
+  { name:"BukkitServer",  created:"2024-07-10 00:40:46", expires:"forever", reason:"Aboleth占用此ID" },
+  { name:"Eason_cn",      created:"2024-07-01 21:40:47", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"fhjvvdt",       created:"2024-06-22 10:58:37", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"O31",           created:"2024-05-04 13:40:39", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"TUJANG",        created:"2024-04-07 21:26:59", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"axolotl",       created:"2024-03-29 17:38:43", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"duckynoob",     created:"2024-03-29 17:38:38", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"DuckNoob",      created:"2024-03-29 17:38:01", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"ws66",          created:"2024-03-26 22:46:09", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"Ronaldo",       created:"2024-03-25 20:25:17", expires:"forever", reason:"恶意凋零破坏" },
+  { name:"JNJN67",        created:"2024-03-24 17:09:46", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"list",          created:"2024-03-24 11:18:43", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"dyy",           created:"2024-03-23 12:56:29", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"johannes909",   created:"2024-03-09 23:00:40", expires:"forever", reason:"宣传其他服务器" },
+  { name:"sansxiaohao",   created:"2024-02-24 16:06:41", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"leonard",       created:"2024-02-09 23:21:59", expires:"forever", reason:"卡服机(world:18857 70 -11200)" },
+  { name:"qinxitu",       created:"2024-02-09 20:29:49", expires:"forever", reason:"§e违反服务器规则" },
+  { name:"li_jia_yi_925", created:"2024-02-01 18:42:39", expires:"forever", reason:"好走不送" }
+];
+
+const BANNED_IP_COUNT = 0;
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => (
+    { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]
+  ));
+}
+function stripColors(s){
+  return String(s).replace(/§[0-9a-fk-orA-FK-OR]/g, "");
+}
+function fmtTime(t){
+  if(!t) return "—";
+  return String(t).slice(0, 16);
+}
+function fmtExpires(t){
+  if(!t) return "—";
+  if(String(t).toLowerCase() === "forever") return "永久";
+  return fmtTime(t);
+}
+
+const FALLBACK =
+  "data:image/svg+xml;charset=utf-8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">' +
+    '<rect width="32" height="32" fill="#1a5fb4"/>' +
+    '<rect x="9" y="5" width="14" height="11" fill="#e8f1fb"/>' +
+    '<rect x="5" y="18" width="22" height="11" fill="#e8f1fb"/></svg>'
+  );
+
+const tbody = document.getElementById("tbody");
+
+const rows = BANS
+  .map(p => ({ ...p, reason: stripColors(p.reason) }))
+  .sort((a, b) => b.created.localeCompare(a.created));
+
+tbody.innerHTML = rows.map((p, i) => {
+  const isPerm = String(p.expires).toLowerCase() === "forever";
+  return `
+    <tr>
+      <td class="col-idx">${i + 1}</td>
+      <td class="col-avatar">
+        <img src="https://minotar.net/avatar/${encodeURIComponent(p.name)}/32"
+             alt="${esc(p.name)}" width="32" height="32" loading="lazy"
+             onerror="this.onerror=null;this.src='${FALLBACK}'">
+      </td>
+      <td class="col-name">${esc(p.name)}</td>
+      <td class="col-time">${esc(fmtTime(p.created))}</td>
+      <td class="col-time${isPerm ? " col-perm" : ""}">${esc(fmtExpires(p.expires))}</td>
+      <td class="col-reason">${esc(p.reason)}</td>
+    </tr>`;
+}).join("");
+
+document.getElementById("countPlayers").textContent = rows.length;
+document.getElementById("countIps").textContent = BANNED_IP_COUNT;
+
+const rootEl = document.documentElement;
+const toggleBtn = document.getElementById("themeToggle");
+
+function isDarkNow(){
+  const attr = rootEl.getAttribute("data-theme");
+  if(attr) return attr === "dark";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function refreshToggleLabel(){
+  toggleBtn.textContent = isDarkNow() ? "浅色" : "深色";
+}
+toggleBtn.addEventListener("click", () => {
+  rootEl.setAttribute("data-theme", isDarkNow() ? "light" : "dark");
+  refreshToggleLabel();
+});
+window.matchMedia("(prefers-color-scheme: dark)")
+  .addEventListener("change", refreshToggleLabel);
+refreshToggleLabel();
+</script>
+
+</body>
+</html>
